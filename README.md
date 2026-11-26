@@ -1,46 +1,38 @@
 # Aurora Project Metrics
 
-An independently maintained dashboard for development of [Aurora Viewer](https://github.com/Aurora-Viewer/Aurora-Viewer).
+An independently maintained dashboard that tracks development of [Aurora Viewer](https://github.com/Aurora-Viewer/Aurora-Viewer) using its public GitHub history. Use it to see whether the issue backlog is growing, how many pull requests are merging, and how the codebase and contributor community change over time.
 
-Open [index.html](index.html) directly in a browser. The HTML includes its chart data and works offline. The data source is the public Aurora-Viewer/Aurora-Viewer repository. All reporting dates are complete UTC days. **Last 7 days** is the default rolling window. **This week** begins on the Monday of the cutoff week and compares the same weekdays seven days earlier. Queue and source changes use the opening balance of the selected range.
+To view the dashboard offline, download [index.html](index.html) and open the saved file in a browser. The charts, date filters, and underlying figures are all in that one file.
 
-## Local setup
+## Reading the dashboard
 
-The repository includes a working snapshot. With Python 3.10+ you can verify and render it offline. Collecting new data also requires Git 2.43+ and an authenticated GitHub CLI with public-data read access.
+The dashboard opens on **Last 7 days**. The date below the heading is the latest complete UTC day in the snapshot. **This week** compares Monday through that date with the same weekdays one week earlier. Expand the figures table beneath the charts to see the exact counts behind a trend.
+
+| Metric | How to read it |
+| --- | --- |
+| Issues and pull requests | Opened, reopened, closed, and merged are events during the selected dates. The open queue is the number still open at the end. A merged PR is counted once, separately from a PR closed without merging. |
+| Project source lines | The total covers physical lines of first-party code, including shaders, tests, comments, and blank lines. Added and removed lines show churn, even when the total barely changes. |
+| Merged PR authors | Each person with a PR merged during the period counts once. First-time authors had their first merge in the project during that period. |
+| Forks with unique commits | A public fork counts if its default branch contains a commit dated in the period that was absent from upstream at collection. Upstream-only syncs are excluded. The denominator is the number of inspected public forks that existed by the end of the period. |
+
+## Data and updates
+
+The [daily workflow](.github/workflows/daily.yml) is scheduled for 03:17 UTC. It collects through the previous UTC day, validates the archive, and publishes the standalone page to GitHub Pages. The dashboard shows the actual collection timestamp and fork inspection coverage.
+
+[Daily history](data/history.jsonl) stores one aggregate record per UTC day. Published records stay fixed. If later evidence changes a historical queue or source balance, the next update records an adjustment and the dashboard explains it under **Coverage and counting rules**. A dash indicates an unavailable measurement.
+
+## Reproduce or refresh locally
+
+With Python 3.10 or later, run these commands from a checkout to test the snapshot and rebuild the page offline.
 
 ```sh
-python3 build.py bootstrap
 python3 -m unittest discover -v
 python3 build.py render
 ```
 
-With an empty data directory, **bootstrap** fixes yesterday as the cutoff, pages through issues, PRs and their state-change timelines, reads default-branch source history, and inspects visible forks. It verifies the final source count against the files in the cutoff Git tree and prints coverage. It creates the two JSON Lines files and the standalone HTML. When the folder already contains a seed, bootstrap verifies it and renders it offline. To exercise an independent fresh backfill without disturbing the seed, pass both `--data-dir /path/to/empty/data` and `--output /path/to/empty/index.html`.
+To collect newly completed days, use `python3 build.py update`. Collection also requires Git 2.43 or later and an authenticated GitHub CLI with read access to the public upstream repo. To reconstruct history in a separate directory, use `python3 build.py bootstrap --data-dir backfill/data --output backfill/index.html`. Interrupted collections can be resumed with the same command.
 
-To keep a Git object store between runs, pass `--git-dir /path/to/dedicated-bare-store`. On first creation an optional `--reference-objects /path/to/clone/.git/objects` reuses a local clone read-only.
-
-## Commands and storage
-
-| Command | Behavior |
-|---|---|
-| `python3 build.py bootstrap` | Seed all available history once. Rerun with the same arguments to resume an interrupted seed. |
-| `python3 build.py update` | Append every newly complete day. A repeat at the same cutoff regenerates the page from the existing archive. |
-| `python3 build.py render` | Generate HTML offline from frozen daily figures. For older snapshots, use saved author membership when available to deduplicate week-to-date authors. An unrecoverable week-to-date fork count is shown as an em dash. `--output` chooses a destination. |
-
-**data/history.jsonl** is authoritative. Each newline-terminated record contains a UTC date, activity and ending queue counts, physical source-line totals and churn by language, and aggregate community figures. The short activity fields are `o` opened, `r` reopened, `c` closed (unmerged for PRs), `m` merged and `q` still open. Each preset's community tuple contains distinct PR authors, first-time authors, active forks and eligible inspected forks. An observation records the actual collection timestamp, source tip, and inspected/listed/reported fork coverage. A reconstructed day without an inspection has a null observation and null fork counts. No identity is published in the HTML.
-
-**data/state.jsonl** is working data for future runs. A metadata record binds it to the history digest. Stable records contain item numbers, UTC creation and transition dates, opaque PR-author IDs, per-day source changes and frozen author membership for distinct counts. The collector does not request titles, bodies, comments, or author names. The HTML embeds only aggregates.
-
-The incremental collector rereads recently updated items with a two-day overlap from the last cutoff. It follows nested timeline pagination, filters repeat state notifications and counts a merge once. Every seven days it refreshes the full inventory to catch removals and transfers. Source collection walks new first-parent commits and rebuilds source history when the captured tip or source-scope version changes. The source rule in source.py covers first-party viewer code, shaders, tests and tooling, excluding assets, documentation, fixtures, generated paths and vendored code. Increase SCOPE_VERSION when changing the rule.
-
-**Frozen days** retain their original bytes. If newer evidence changes a past queue or source balance, the first appended day records a signed adjustment with its reason. Historical openings, closures and churn keep their reported values. The page includes adjustments in balance changes and explains them in coverage details. Fork observations describe surviving default branches at inspection time. A commit qualifies by date and absence from upstream; upstream-only sync merges are excluded. Missed inspections cannot be reconstructed.
-
-The ignored **.data-work/** directory contains a process lock, paginated backfill progress, a temporary Git store, and any pending two-file transaction. An interrupted collection can be rerun. A subsequent command finishes an interrupted replacement before reading the archive. If files are manually mixed from different generations, restore **both** JSONL files from the same Git commit.
-
-## Daily GitHub Pages deployment
-
-Create an empty public repository named `aurora-project-metrics` on your account. Add its clone URL with `git remote add origin <repo-url>` and run `git push -u origin main`. Enable Actions and select **Settings → Pages → Source → GitHub Actions**. If the initial deploy ran before Pages was enabled, rerun the workflow from the Actions tab. The workflow's build job needs permission to push its validated data commit to the default branch. A first push deploys the checked-in seed after verifying an offline render. Scheduled runs at 03:17 UTC and manual dispatches refresh it. A failed build leaves the last successful Pages deployment available. Only HTML goes into the Pages artifact.
-
-Standard public-repository runners and Pages are available on GitHub Free. There is no custom token, paid cache or external service to provision. [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage) · [GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+[Collector state](data/state.jsonl) stores the item transitions, author IDs, and source changes used for incremental updates. Keep it paired with the daily history from the same commit when restoring a snapshot. The published page contains aggregate figures.
 
 ## License and attribution
 

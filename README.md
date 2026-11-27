@@ -17,7 +17,7 @@ The dashboard opens on **Last 7 days**. The date below the heading is the latest
 
 ## Data and updates
 
-The [daily workflow](.github/workflows/daily.yml) is scheduled for 03:17 UTC. It collects through the previous UTC day, validates the archive, and publishes the standalone page to GitHub Pages. The dashboard shows the actual collection timestamp and fork inspection coverage.
+The [daily workflow](.github/workflows/daily.yml) is scheduled for 11:25 Stockholm time (Europe/Stockholm). It collects through the previous UTC day, validates the archive, and publishes the standalone page to GitHub Pages. The dashboard shows the actual collection timestamp and fork inspection coverage.
 
 [Daily history](data/history.jsonl) stores one aggregate record per UTC day. Published records stay fixed. If later evidence changes a historical queue or source balance, the next update records an adjustment and the dashboard explains it under **Coverage and counting rules**. A dash indicates an unavailable measurement.
 

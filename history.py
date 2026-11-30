@@ -1,4 +1,5 @@
 """Reconstruct visible state, then seal only previously unpublished days."""
+import downloads
 from base64 import b64encode
 from collections import Counter, defaultdict
 from datetime import date, timedelta
@@ -207,7 +208,7 @@ def dashboard_community(rows, members=None):
     return {key: counts if key == "weekToDate" else saved[key] for key in PRESETS}
 
 
-def render(rows, templates, members=None):
+def render(rows, templates, members=None, release_snapshot=None):
     validate(rows)
     last = rows[-1]
     observation = last["observation"]
@@ -220,5 +221,6 @@ def render(rows, templates, members=None):
     payload = encoded(data).decode().replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
     logo = b64encode((templates / "assets" / "aurora-logo.svg").read_bytes()).decode("ascii")
     page = (templates / "overview.html").read_text().replace("__LOGO_BASE64__", logo)
+    page = page.replace("__DOWNLOAD_PANEL__", downloads.panel(release_snapshot))
     app = (templates / "overview.js").read_text()
     return page.replace("/* APP */", app).replace("__AGGREGATES__", payload).encode()

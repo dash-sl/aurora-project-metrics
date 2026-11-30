@@ -38,7 +38,7 @@ jobs:
       - name: Commit the validated archive generation
         if: github.event_name != 'push'
         run: |
-          git add data/history.jsonl data/state.jsonl index.html
+          git add data/downloads.json data/history.jsonl data/state.jsonl index.html
           if ! git diff --cached --quiet; then
             git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Refresh repository activity overview"
             git push

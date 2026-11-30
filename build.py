@@ -1,5 +1,6 @@
 """Bootstrap, update or render the Aurora Viewer repository overview."""
 import argparse
+import downloads
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 import json
@@ -49,11 +50,12 @@ def run(command, data, output, git_dir=None, reference=None):
         session = progress / "session.json"
         if rows and session.exists() and json.loads(session.read_bytes())["through"] <= rows[-1]["date"]:
             shutil.rmtree(progress)
+        snapshot = downloads.load(data)
         if command == "render":
             members = None
             if rows and "weekToDate" not in rows[-1]["community"] and (data/"state.jsonl").exists():
                 members = load_state(read(data/"state.jsonl"), raw)["members"]
-            atomic(output, render(rows, HERE, members))
+            atomic(output, render(rows, HERE, members, snapshot))
             print(f"Rendered {len(rows)} archived days offline.")
             return
         if not rows and (data/"state.jsonl").exists():
@@ -61,8 +63,13 @@ def run(command, data, output, git_dir=None, reference=None):
         previous = load_state(read(data/"state.jsonl"), raw) if rows else {}
         if rows and previous["through"] != rows[-1]["date"]:
             raise ValueError("Collector cutoff differs from archive cutoff")
+        refresh_downloads = command == "update" or not rows
+        if refresh_downloads:
+            snapshot = downloads.collect()
         if rows and (command == "bootstrap" or previous["through"] >= today):
-            atomic(output, render(rows, HERE, previous["members"]))
+            if refresh_downloads:
+                atomic(data / "downloads.json", encoded(snapshot))
+            atomic(output, render(rows, HERE, previous["members"], snapshot))
             print(f"Kept {len(rows)} frozen days through {rows[-1]['date']}. Use update for a later cutoff.")
             return
         if not rows and command == "update":
@@ -85,8 +92,9 @@ def run(command, data, output, git_dir=None, reference=None):
         additions = freeze(state, rows)
         if not additions or additions[-1]["date"] != through:
             raise ValueError("Backfill did not reach the requested cutoff")
-        page = render(rows + additions, HERE)
+        page = render(rows + additions, HERE, release_snapshot=snapshot)
         commit(work, data, additions, state)
+        atomic(data / "downloads.json", encoded(snapshot))
         atomic(output, page)
         shutil.rmtree(progress)
         inspected = sum(ds is not None for _, ds in state["forks"])

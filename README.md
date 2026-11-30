@@ -4,6 +4,8 @@ An independently maintained dashboard that tracks development of [Aurora Viewer]
 
 To view the dashboard offline, download [index.html](index.html) and open the saved file in a browser. The charts, date filters, and underlying figures are all in that one file.
 
+The header compares lifetime GitHub package downloads for the current and previous stable releases. Counts sum the viewer binaries for each platform, including automatic downloads. Symbols, checksums, signatures and beta releases are excluded. A dash means no matching package was published. Counts are captured in `data/downloads.json` at the displayed UTC time and stay fixed as you change activity filters.
+
 ## Reading the dashboard
 
 The dashboard opens on **Last 7 days**. The date below the heading is the latest complete UTC day in the snapshot. **This week** compares Monday through that date with the same weekdays one week earlier. Expand the figures table beneath the charts to see the exact counts behind a trend.

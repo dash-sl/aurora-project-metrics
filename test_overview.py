@@ -80,7 +80,8 @@ class HistoryTests(unittest.TestCase):
             self.assertEqual(archive.load_state(statefile.read_bytes(),h.read_bytes())["through"],s["through"])
             with self.assertRaises(ValueError):archive.load_state(statefile.read_bytes(),old)
 
-    def test_cli_freezes_seed_and_runs_offline(self):
+    @patch("build.downloads.collect", return_value={"observed":"test","releases":[]})
+    def test_cli_freezes_seed_and_runs_offline(self, downloads_mock):
         with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
             root=Path(temp);data=root/"data";out=root/"page.html";s=sample()
             s["through"]=(build.datetime.now(build.timezone.utc).date()-build.DAY).isoformat()
@@ -94,7 +95,8 @@ class HistoryTests(unittest.TestCase):
             build.run("render",data,out)
             self.assertEqual(out.read_bytes(),snapshot[-1])
 
-    def test_collection_failure_keeps_published_generation(self):
+    @patch("build.downloads.collect", return_value={"observed":"test","releases":[]})
+    def test_collection_failure_keeps_published_generation(self, downloads_mock):
         with TemporaryDirectory() as temp,redirect_stdout(StringIO()):
             root=Path(temp);data=root/"data";out=root/"index.html"
             with patch("build.datetime") as clock, patch("build.collect",return_value=sample()):
@@ -141,7 +143,25 @@ class HistoryTests(unittest.TestCase):
         rows = archive.unpack(raw)
         state = archive.load_state(statefile.read_bytes(), raw)
         self.assertEqual(state["through"], rows[-1]["date"])
-        self.assertEqual(render(rows, build.HERE, state["members"]), (build.HERE/"index.html").read_bytes())
+        self.assertEqual(render(rows, build.HERE, state["members"], build.downloads.load(data)), (build.HERE/"index.html").read_bytes())
+
+    def test_release_packages_and_stable_pair(self):
+        def release(version, day, beta=False):
+            return {"id": day, "tag_name": version, "prerelease": beta, "draft": False,
+                    "published_at": f"2026-11-{day:02}T12:00:00Z", "assets": []}
+
+        current = release("v2", 20)
+        for suffix, count in [("windows-x64.zip", 5), ("windows-arm64.zip", 3),
+                              ("windows-x64-symbols.zip", 7), ("macos-arm64.dmg", 0),
+                              ("linux-x64.tar.gz.sha256", 9)]:
+            current["assets"].append({"state": "uploaded", "name": "Aurora-Viewer-v2-" + suffix,
+                                      "download_count": count})
+        previous = release("v1", 10)
+        batch = [release("beta", 22, True), current, release("rc", 15, True), previous]
+        with patch("downloads.get", side_effect=[current, batch]):
+            result = build.downloads.collect()["releases"]
+        self.assertEqual([entry["tag"] for entry in result], ["v2", "v1"])
+        self.assertEqual(result[0]["counts"], {"Windows": 8, "macOS": 0, "Linux": None})
 
     def test_rate_limit_uses_reset_header(self):
         import subprocess

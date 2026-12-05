@@ -1,4 +1,4 @@
-{"branch":"main","first":"2026-10-08","historyHash":"5bea394fa3412507e1c3f0385b9b98ce5d7546e883447300242715cbf8098be4","lastFull":"2026-12-02","schema":1,"scope":1,"through":"2026-12-03","tip":"3c13728c965ae3187e553604f5f0830ca981ed2a","type":"meta"}
+{"branch":"main","first":"2026-10-08","historyHash":"cb69a0057d041adb0d1813e8317c2030fed2db37aa9624ec53a15dee7ebf05ee","lastFull":"2026-12-02","schema":1,"scope":1,"through":"2026-12-04","tip":"71398fcb53f5c2c020e8852e3f3e6de8668a624f","type":"meta"}
 {"created":"2026-10-11","events":[["2026-10-11","c"]],"number":112,"type":"i"}
 {"created":"2026-10-11","events":[["2026-10-28","c"]],"number":120,"type":"i"}
 {"created":"2026-10-11","events":[["2026-10-13","c"]],"number":121,"type":"i"}
@@ -2804,7 +2804,7 @@
 {"created":"2026-12-04","events":[],"number":5753,"type":"i"}
 {"created":"2026-12-04","events":[],"number":5754,"type":"i"}
 {"created":"2026-12-04","events":[["2026-12-04","c"]],"number":5755,"type":"i"}
-{"created":"2026-12-04","events":[],"number":5756,"type":"i"}
+{"created":"2026-12-04","events":[["2026-12-05","c"]],"number":5756,"type":"i"}
 {"created":"2026-12-04","events":[],"number":5758,"type":"i"}
 {"created":"2026-12-04","events":[["2026-12-04","c"]],"number":5759,"type":"i"}
 {"created":"2026-12-04","events":[["2026-12-04","c"]],"number":5760,"type":"i"}
@@ -2812,6 +2812,22 @@
 {"created":"2026-12-04","events":[],"number":5763,"type":"i"}
 {"created":"2026-12-04","events":[["2026-12-04","c"]],"number":5766,"type":"i"}
 {"created":"2026-12-04","events":[],"number":5767,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5768,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5769,"type":"i"}
+{"created":"2026-12-04","events":[["2026-12-04","c"]],"number":5771,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5772,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5773,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5775,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5778,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5779,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5780,"type":"i"}
+{"created":"2026-12-04","events":[["2026-12-04","c"]],"number":5781,"type":"i"}
+{"created":"2026-12-04","events":[["2026-12-04","c"]],"number":5782,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5783,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5785,"type":"i"}
+{"created":"2026-12-04","events":[],"number":5786,"type":"i"}
+{"created":"2026-12-05","events":[],"number":5787,"type":"i"}
+{"created":"2026-12-05","events":[],"number":5788,"type":"i"}
 {"created":"2026-10-08","events":[["2026-10-09","c"]],"number":1,"type":"p"}
 {"created":"2026-10-08","events":[["2026-10-09","c"]],"number":2,"type":"p"}
 {"author":"MDQ6VXNlcjQ4ODc4MTk=","created":"2026-10-08","events":[["2026-10-08","m"]],"number":3,"type":"p"}
@@ -5608,7 +5624,7 @@
 {"author":"MDQ6VXNlcjUyNTUyODg=","created":"2026-12-02","events":[],"number":5532,"type":"p"}
 {"author":"MDQ6VXNlcjUyNTUyODg=","created":"2026-12-02","events":[],"number":5535,"type":"p"}
 {"author":"MDQ6VXNlcjUyNTUyODg=","created":"2026-12-02","events":[],"number":5537,"type":"p"}
-{"author":"MDQ6VXNlcjE3NDk1NDAz","created":"2026-12-02","events":[],"number":5538,"type":"p"}
+{"author":"MDQ6VXNlcjE3NDk1NDAz","created":"2026-12-02","events":[["2026-12-05","m"]],"number":5538,"type":"p"}
 {"author":"U_kgDOCNTJFw","created":"2026-12-02","events":[],"number":5539,"type":"p"}
 {"author":"U_kgDOCNTJFw","created":"2026-12-02","events":[],"number":5540,"type":"p"}
 {"author":"U_kgDOCNTJFw","created":"2026-12-02","events":[],"number":5541,"type":"p"}
@@ -5668,7 +5684,7 @@
 {"author":"MDQ6VXNlcjEyMDczMDA2","created":"2026-12-03","events":[],"number":5638,"type":"p"}
 {"author":"U_kgDOCNTJFw","created":"2026-12-03","events":[],"number":5639,"type":"p"}
 {"created":"2026-12-03","events":[],"number":5640,"type":"p"}
-{"created":"2026-12-03","events":[],"number":5641,"type":"p"}
+{"created":"2026-12-03","events":[["2026-12-04","c"]],"number":5641,"type":"p"}
 {"author":"U_kgDOCrNgCQ","created":"2026-12-03","events":[],"number":5644,"type":"p"}
 {"author":"MDQ6VXNlcjQ4ODc4MTk=","created":"2026-12-03","events":[["2026-12-03","m"]],"number":5647,"type":"p"}
 {"author":"U_kgDOCrNgCQ","created":"2026-12-03","events":[],"number":5649,"type":"p"}
@@ -5679,7 +5695,7 @@
 {"author":"MDQ6VXNlcjQ4ODc4MTk=","created":"2026-12-03","events":[["2026-12-03","m"]],"number":5660,"type":"p"}
 {"author":"MDQ6VXNlcjM4MDY3MDU2","created":"2026-12-03","events":[["2026-12-03","c"]],"number":5662,"type":"p"}
 {"author":"MDQ6VXNlcjQ4ODc4MTk=","created":"2026-12-03","events":[["2026-12-03","m"]],"number":5663,"type":"p"}
-{"author":"MDQ6VXNlcjQ4ODc4MTk=","created":"2026-12-03","events":[],"number":5664,"type":"p"}
+{"author":"MDQ6VXNlcjQ4ODc4MTk=","created":"2026-12-03","events":[["2026-12-04","m"]],"number":5664,"type":"p"}
 {"author":"MDQ6VXNlcjcwMDA5OTA=","created":"2026-12-03","events":[["2026-12-03","m"]],"number":5665,"type":"p"}
 {"author":"MDQ6VXNlcjM4MDY3MDU2","created":"2026-12-03","events":[["2026-12-03","c"]],"number":5667,"type":"p"}
 {"author":"MDQ6VXNlcjQzODg5OTEx","created":"2026-12-03","events":[],"number":5669,"type":"p"}
@@ -5728,10 +5744,16 @@
 {"author":"U_kgDOFWwakg","created":"2026-12-04","events":[],"number":5748,"type":"p"}
 {"author":"U_kgDOCNTJFw","created":"2026-12-04","events":[],"number":5749,"type":"p"}
 {"author":"U_kgDOCtfSZw","created":"2026-12-04","events":[],"number":5751,"type":"p"}
-{"author":"U_kgDOCtfSZw","created":"2026-12-04","events":[],"number":5757,"type":"p"}
+{"author":"U_kgDOCtfSZw","created":"2026-12-04","events":[["2026-12-05","m"]],"number":5757,"type":"p"}
 {"author":"MDQ6VXNlcjQzODg5OTEx","created":"2026-12-04","events":[],"number":5761,"type":"p"}
 {"author":"MDQ6VXNlcjc3OTU2NDc4","created":"2026-12-04","events":[],"number":5764,"type":"p"}
 {"author":"MDQ6VXNlcjUyODgzOTM=","created":"2026-12-04","events":[],"number":5765,"type":"p"}
+{"created":"2026-12-04","events":[],"number":5770,"type":"p"}
+{"author":"U_kgDOFb_Z-Q","created":"2026-12-04","events":[],"number":5774,"type":"p"}
+{"author":"MDQ6VXNlcjc2NDcyNzQy","created":"2026-12-04","events":[],"number":5776,"type":"p"}
+{"author":"MDQ6VXNlcjQyOTE1MTk3","created":"2026-12-04","events":[["2026-12-04","c"],["2026-12-04","r"]],"number":5777,"type":"p"}
+{"author":"U_kgDOBjczHg","created":"2026-12-04","events":[],"number":5784,"type":"p"}
+{"author":"MDQ6VXNlcjQyOTE1MTk3","created":"2026-12-05","events":[],"number":5789,"type":"p"}
 {"changes":{"PowerShell":[642,22],"Rust":[79102,424],"WGSL":[3217,0]},"date":"2026-10-08","type":"source"}
 {"changes":{"Batch":[17,0],"PowerShell":[2455,522],"Rust":[59796,5314],"WGSL":[1217,370]},"date":"2026-10-09","type":"source"}
 {"changes":{"PowerShell":[141,100],"Rust":[31946,7595],"WGSL":[22,0]},"date":"2026-10-10","type":"source"}
@@ -5789,6 +5811,7 @@
 {"changes":{"Rust":[9777,485],"WGSL":[1230,11]},"date":"2026-12-01","type":"source"}
 {"changes":{"Rust":[11148,1490],"WGSL":[168,12]},"date":"2026-12-02","type":"source"}
 {"changes":{"Rust":[12387,2397],"WGSL":[141,140]},"date":"2026-12-03","type":"source"}
+{"changes":{"Rust":[4942,476],"WGSL":[335,91]},"date":"2026-12-04","type":"source"}
 {"date":"2026-10-08","ids":["MDQ6VXNlcjQ4ODc4MTk=","MDQ6VXNlcjQyOTE1MTk3"],"type":"authors"}
 {"date":"2026-10-09","ids":["MDQ6VXNlcjQ4ODc4MTk=","MDQ6VXNlcjQyOTE1MTk3"],"type":"authors"}
 {"date":"2026-10-10","ids":["MDQ6VXNlcjQ4ODc4MTk=","MDQ6VXNlcjQyOTE1MTk3"],"type":"authors"}
@@ -5846,3 +5869,4 @@
 {"date":"2026-12-01","ids":["MDQ6VXNlcjE3NDk1NDAz","MDQ6VXNlcjQ4ODc4MTk=","MDQ6VXNlcjQyOTE1MTk3","MDQ6VXNlcjY0MjY5NDYw","MDQ6VXNlcjcwMDA5OTA=","U_kgDOBjczHg"],"type":"authors"}
 {"date":"2026-12-02","ids":["MDQ6VXNlcjEyMDczMDA2","MDQ6VXNlcjIxOTg5NzU3","MDQ6VXNlcjMyNjEwODU1","MDQ6VXNlcjQyOTE1MTk3","MDQ6VXNlcjUyNTUyODg=","MDQ6VXNlcjY0MjY5NDYw","MDQ6VXNlcjYxNjQ4NjE=","U_kgDOB44WTw","U_kgDOBjczHg","U_kgDOCNTJFw"],"type":"authors"}
 {"date":"2026-12-03","ids":["MDQ6VXNlcjE3NDk1NDAz","MDQ6VXNlcjQ4ODc4MTk=","MDQ6VXNlcjQyOTE1MTk3","MDQ6VXNlcjY0MjY5NDYw","MDQ6VXNlcjcwMDA5OTA=","MDQ6VXNlcjg4Mjc3MjM=","U_kgDOBjczHg"],"type":"authors"}
+{"date":"2026-12-04","ids":["MDQ6VXNlcjQ4ODc4MTk=","MDQ6VXNlcjQyOTE1MTk3","MDQ6VXNlcjY0MjY5NDYw","MDQ6VXNlcjcwMDA5OTA=","MDQ6VXNlcjg4Mjc3MjM=","U_kgDOBjczHg"],"type":"authors"}
